@@ -344,3 +344,26 @@ footer {
     scroll-behavior: auto;
   }
 }
+/* ---------- 10. FULL PAGE HERO PHOTO ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  min-height: calc(100vh - 63px);
+  padding: 40px 6%;
+}
+
+.hero img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.5);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
