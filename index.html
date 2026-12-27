@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pithangon pitha shop</title>
+  <meta name="claude:search" content="A one-page website for a sample winter pitha shop called Pithangon. Visitors filter a menu of eight pithas, add them to an order list that totals the price in taka, and fill in an order form. Dark molasses hero with an illustrated plate of pitha. A food shop landing page.">
+
+  <!-- Fonts from Google. Both can write English and Bangla. -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Our design file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. MENU BAR -->
+  <header class="topbar">
+    <a href="#home" class="logo">Pithangon <span lang="bn">পিঠাঙ্গন</span></a>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#story">Story</a>
+      <a href="#order">Order <span id="count">0</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. HERO: the first thing people see -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <h1>Pitha from our angon to yours</h1>
+        <p>Soft bhapa, crispy nokshi and creamy dudh puli, made with new rice and khejur gur. Order while they are hot.</p>
+        <a href="#menu" class="button">Choose your pitha</a>
+      </div>
+      <img src="images/hero.jpg" alt="Hot bhapa pitha on a green banana leaf, with steam rising">
+    </section>
+
+    <!-- 3. MENU: JavaScript fills the empty #menu-list box -->
+    <section class="menu" id="menu">
+      <h2>Fresh from the angon</h2>
+      <div class="filters">
+        <button class="filter active" data-type="all">All</button>
+        <button class="filter" data-type="steamed">Steamed</button>
+        <button class="filter" data-type="fried">Fried</button>
+        <button class="filter" data-type="milk">Milk</button>
+      </div>
+      <div class="cards" id="menu-list"></div>
+    </section>
+
+    <!-- 4. STORY -->
+    <section class="story" id="story">
+      <div>
+        <h2>Why the name Pithangon?</h2>
+        <p>Pithangon joins two words: pitha, and angon, the courtyard of a village home. On winter mornings, the family sits around a clay stove, and the first hot pitha never reaches the plate. We want to bring that feeling to the city.</p>
+      </div>
+      <ul>
+        <li><strong>Steamed</strong> Bhapa is cooked over boiling water, with gur melting inside.</li>
+        <li><strong>Fried</strong> Nokshi is cut with patterns by hand before it is fried.</li>
+        <li><strong>Milk</strong> Dudh chitoi is left in sweet milk until it turns soft.</li>
+      </ul>
+    </section>
+
+    <!-- 5. ORDER -->
+    <section class="order" id="order">
+      <div class="order-list">
+        <h2>Your order</h2>
+        <ul id="order-items"></ul>
+        <p class="total">Total <strong>৳<span id="total">0</span></strong></p>
+      </div>
+
+      <form id="order-form" novalidate>
+        <label for="name">Your name</label>
+        <input id="name" type="text" autocomplete="name">
+
+        <label for="phone">Phone number</label>
+        <input id="phone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel">
+
+        <label for="address">Address</label>
+        <textarea id="address" rows="3"></textarea>
+
+        <button class="button" type="submit">Place order</button>
+        <p id="message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer>
+    <p>Pithangon is a student project by Mst. Kamrun Naher. It is not a real shop, and the prices are samples.</p>
+  </footer>
+
+  <!-- Our JavaScript file. It goes last, so the page is ready first. -->
+  <script src="script.js"></script>
+</body>
+</html>

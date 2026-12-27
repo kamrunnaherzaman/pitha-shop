@@ -1,0 +1,346 @@
+/* ---------- 1. COLOURS: change them here, the whole page changes ---------- */
+:root {
+  --gur: #3b1a0e;      /* dark date molasses */
+  --rice: #ffffff;     /* rice flour white */
+  --leaf: #1f6b3a;     /* banana leaf green */
+  --honey: #f6b73c;    /* warm yellow */
+  --soft: #f3ece6;     /* light brown-grey */
+}
+
+/* ---------- 2. BASIC RULES for every element ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;   /* so the top bar does not hide headings */
+}
+
+body {
+  margin: 0;
+  font-family: "Hind Siliguri", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--gur);
+  background: var(--rice);
+}
+
+h1, h2, h3, .logo {
+  font-family: "Baloo Da 2", Arial, sans-serif;
+  line-height: 1.1;
+  margin: 0;
+}
+
+h2 {
+  font-size: 36px;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  background: var(--honey);
+  color: var(--gur);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #ffc95e;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--honey);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. MENU BAR ---------- */
+.topbar {
+  position: sticky;           /* stays at the top when you scroll */
+  top: 0;
+  z-index: 10;
+  display: flex;              /* logo and links in one row */
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 6%;
+  background: var(--gur);
+}
+
+.topbar a {
+  color: white;
+  text-decoration: none;
+}
+
+.logo {
+  font-size: 26px;
+}
+
+.logo span {
+  color: var(--honey);
+}
+
+nav a {
+  display: inline-block;
+  padding: 10px 0 10px 20px;
+}
+
+#count {
+  display: inline-block;
+  min-width: 24px;
+  border-radius: 12px;
+  background: var(--honey);
+  color: var(--gur);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- 4. HERO ---------- */
+.hero {
+  display: grid;              /* two columns: text and picture */
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 6% 0;
+  background: var(--gur);
+  color: white;
+}
+
+.hero h1 {
+  font-size: 56px;
+}
+
+.hero p {
+  max-width: 440px;
+  font-size: 19px;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+}
+
+/* ---------- 5. MENU ---------- */
+.menu {
+  padding: 60px 6%;
+}
+
+.filters {
+  margin: 18px 0 26px;
+}
+
+.filter {
+  padding: 9px 20px;
+  margin: 0 6px 8px 0;
+  border: 2px solid var(--leaf);
+  border-radius: 30px;
+  background: white;
+  color: var(--leaf);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter.active {
+  background: var(--leaf);
+  color: white;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);   /* 4 cards in a row */
+  gap: 28px 22px;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;          /* photos fill the box without stretching */
+  border-radius: 14px;
+}
+
+.card h3 {
+  margin-top: 12px;
+  font-size: 23px;
+}
+
+.card p {
+  margin: 4px 0 10px;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.add {
+  padding: 9px 22px;
+  border: none;
+  border-radius: 30px;
+  background: var(--leaf);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add:hover {
+  background: #174f2b;
+}
+
+/* ---------- 6. STORY ---------- */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 60px 6%;
+  background: var(--leaf);
+  color: white;
+}
+
+.story ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story li {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.story li strong {
+  display: block;
+  color: #ffd98a;
+  font-size: 20px;
+}
+
+/* ---------- 7. ORDER ---------- */
+.order {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  padding: 60px 6%;
+  background: var(--soft);
+}
+
+#order-items {
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+#order-items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #d5c6ba;
+}
+
+.remove {
+  padding: 8px 14px;
+  border: none;
+  background: none;
+  color: #a3260f;
+  font: inherit;
+  cursor: pointer;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24px;
+}
+
+form label {
+  display: block;
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+form input, form textarea {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  border: 1px solid #a8917f;
+  border-radius: 10px;
+  background: white;
+  color: var(--gur);
+  font: inherit;
+}
+
+#message {
+  min-height: 28px;
+  font-weight: 600;
+}
+
+#message.error {
+  color: #a3260f;
+}
+
+#message.success {
+  color: var(--leaf);
+}
+
+/* ---------- 8. FOOTER ---------- */
+footer {
+  padding: 20px 6%;
+  background: var(--gur);
+  color: white;
+}
+
+/* ---------- 9. SMALLER SCREENS ---------- */
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero h1 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero, .story, .order {
+    grid-template-columns: 1fr;   /* one column on phones */
+  }
+  .hero {
+    padding-top: 36px;
+  }
+  .cards {
+    gap: 24px 14px;
+  }
+  .card-bottom {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .topbar {
+    padding: 8px 16px;
+  }
+  .logo {
+    font-size: 23px;
+  }
+  nav a {
+    padding-left: 9px;
+    font-size: 15px;
+  }
+  .logo span {
+    display: none;                /* no room for both names on a phone */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
