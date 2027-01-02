@@ -2,7 +2,7 @@
 
 A responsive one-page website for a sample winter pitha shop.
 
-**Live demo:** add your link here after Step 6
+Live demo:https://kamrunnaherzaman.github.io/pitha-shop/
 
 ## Features
 
